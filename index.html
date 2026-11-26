@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para ti, mi amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, íntimo, juguetón; escrito por él para ella
+   IDEA: una carta de amor que se abre con un corazón, como un sobre lacrado
+   PICTURE: un corazón grande que late y estalla en corazones al tocarlo
+   COLOUR and TYPE: rosa pálido de fondo, rojo intenso de acento, blanco en tarjetas; Dancing Script + Quicksand
+   LAYOUT: una sola columna para móvil, secciones como páginas de una carta */
+:root{color-scheme:light;--bg:#fff0f4;--rosa:#ffc8d6;--rosa2:#ff8fab;--rojo:#e0234e;--vino:#8c1033;--blanco:#fff;--ink:#5a1428}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Quicksand,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.script{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,9vw,52px);color:var(--rojo);text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--vino);opacity:.8;margin:0 auto 28px;max-width:34ch}
+.band{padding:clamp(48px,8vw,88px) max(5vw,18px);position:relative;z-index:1}
+.wrap{max-width:720px;margin:0 auto}
+button{font:inherit;cursor:pointer;border:0;-webkit-appearance:none}
+button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+
+/* fondo de corazones flotando */
+#cielo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flota{position:absolute;bottom:-40px;fill:var(--rosa2);opacity:.35;animation:sube linear forwards}
+@keyframes sube{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+/* portada */
+#portada{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;
+  background:radial-gradient(circle at 50% 45%,#fff 0,var(--rosa) 55%,var(--rosa2) 100%);transition:opacity .9s ease,visibility .9s}
+#portada.fuera{opacity:0;visibility:hidden}
+#portada p{margin:0;color:var(--vino)}
+#portada .para{font-family:"Dancing Script",cursive;font-size:clamp(34px,9vw,48px);color:var(--vino);margin-bottom:18px}
+#latido{background:none;padding:10px;border-radius:50%;filter:drop-shadow(0 18px 30px rgba(140,16,51,.35))}
+#latido svg{width:min(62vw,280px);height:auto;display:block;animation:late 1.1s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.98)}45%{transform:scale(1.08)}}
+.pista{margin-top:20px!important;font-weight:600;letter-spacing:.02em;animation:parpa 2s ease-in-out infinite}
+@keyframes parpa{50%{opacity:.45}}
+.chispa{position:fixed;z-index:60;pointer-events:none;fill:var(--rojo);animation:estalla .9s ease-out forwards}
+@keyframes estalla{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(var(--r));opacity:0}}
+
+/* contenido */
+#todo{opacity:0;transition:opacity 1s .3s}
+#todo.ver{opacity:1}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center}
+.hero h1{font-size:clamp(52px,15vw,92px);color:var(--rojo)}
+.mote{display:inline-block;min-height:1.1em;color:var(--vino);font-family:"Dancing Script",cursive;font-size:clamp(40px,11vw,68px)}
+.mote::after{content:"";display:inline-block;width:3px;height:.8em;background:var(--rojo);margin-left:4px;vertical-align:-.05em;animation:parpa .8s steps(1) infinite}
+.hero p{max-width:32ch;margin:18px auto 0}
+.baja{margin-top:36px;display:inline-flex;flex-direction:column;align-items:center;color:var(--rojo);text-decoration:none;font-weight:600;font-size:15px}
+.baja svg{width:26px;animation:bota 1.6s ease-in-out infinite}
+@keyframes bota{50%{transform:translateY(8px)}}
+
+/* contador */
+.contador{background:var(--blanco);border-radius:28px;padding:30px 20px;text-align:center;box-shadow:0 20px 50px -20px rgba(224,35,78,.4)}
+.dias{font-family:"Dancing Script",cursive;font-size:clamp(84px,24vw,140px);color:var(--rojo);line-height:1}
+.dias-l{font-weight:700;color:var(--vino);margin-bottom:22px}
+.reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.reloj div{background:var(--bg);border-radius:16px;padding:12px 4px}
+.reloj b{display:block;font-size:clamp(22px,6vw,30px);color:var(--rojo);font-variant-numeric:tabular-nums}
+.reloj span{font-size:13px;color:var(--vino)}
+.desde{margin:20px 0 0;font-size:15px;color:var(--vino)}
+
+/* galería polaroid */
+.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 8vw 28px;margin:0 calc(-1*max(5vw,18px));scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.pola{flex:0 0 min(72vw,290px);scroll-snap-align:center;background:var(--blanco);padding:12px 12px 16px;border-radius:6px;box-shadow:0 14px 30px -12px rgba(90,20,40,.35)}
+.pola:nth-child(odd){transform:rotate(-2deg)}.pola:nth-child(even){transform:rotate(2deg)}
+.foto{aspect-ratio:3/4;border-radius:3px;display:grid;place-items:center;background:linear-gradient(160deg,var(--rosa),var(--rosa2));color:var(--blanco);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto svg{width:64px;fill:rgba(255,255,255,.85)}
+.pola p{font-family:"Dancing Script",cursive;font-size:24px;text-align:center;margin:10px 0 0;color:var(--vino)}
+.flechas{display:flex;justify-content:center;gap:14px}
+.flechas button,.boton{background:var(--rojo);color:var(--blanco);border-radius:999px;min-height:48px;min-width:48px;font-weight:700;padding:0 18px;box-shadow:0 8px 20px -8px var(--rojo)}
+.flechas button:active,.boton:active{transform:scale(.95)}
+
+/* razones */
+.razones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.razon{perspective:800px;background:none;padding:0;min-height:190px}
+.razon .in{position:relative;width:100%;height:100%;min-height:190px;transition:transform .7s;transform-style:preserve-3d}
+.razon.abierta .in{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.delante{background:var(--rojo);color:var(--blanco)}
+.delante svg{width:40px;fill:var(--blanco)}
+.delante small{display:block;font-weight:600;font-size:14px;margin-top:6px}
+.detras{background:var(--blanco);color:var(--ink);transform:rotateY(180deg);font-size:14px;font-weight:600;text-align:center;line-height:1.35;box-shadow:inset 0 0 0 2px var(--rosa)}
+
+/* carta */
+.sobre{position:relative;width:min(100%,420px);margin:0 auto;aspect-ratio:3/2;background:none;padding:0;display:block}
+.sobre .cuerpo{position:absolute;inset:0;background:var(--rosa2);border-radius:10px;z-index:2}
+.sobre .cuerpo::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,var(--rosa) 50%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,var(--rosa) 50%,transparent 50%) right/50% 100% no-repeat}
+.sobre .tapa{position:absolute;left:0;right:0;top:0;height:60%;background:var(--rojo);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3;border-radius:10px 10px 0 0}
+.sobre .sello{position:absolute;left:50%;top:48%;width:54px;transform:translate(-50%,-50%);z-index:4;fill:var(--blanco);transition:opacity .3s}
+.sobre.abierto .tapa{transform:rotateX(180deg);z-index:1}
+.sobre.abierto .sello{opacity:0}
+.toca{text-align:center;font-size:15px;color:var(--vino);margin:14px 0 0}
+.carta{background:var(--blanco);border-radius:18px;padding:28px 24px;margin-top:24px;box-shadow:0 20px 50px -24px rgba(90,20,40,.4);
+  max-height:0;opacity:0;overflow:hidden;padding-block:0;transition:max-height 1s ease,opacity .8s,padding .5s}
+.carta.ver{max-height:1400px;opacity:1;padding-block:28px}
+.carta p{margin:0 0 14px}
+.carta .script{font-size:30px;color:var(--rojo);margin-bottom:12px}
+.firma{text-align:right;font-family:"Dancing Script",cursive;font-size:28px;color:var(--rojo)}
+
+/* final */
+.pregunta{text-align:center}
+.pregunta .script{font-size:clamp(40px,11vw,60px);color:var(--rojo);margin-bottom:26px}
+.opciones{display:flex;justify-content:center;gap:16px;position:relative;min-height:60px}
+#no{background:var(--blanco);color:var(--rojo);box-shadow:inset 0 0 0 2px var(--rojo);transition:transform .25s}
+#final{display:none;text-align:center;margin-top:10px}
+#final.ver{display:block;animation:aparece .8s ease}
+#final .script{font-size:clamp(48px,13vw,80px);color:var(--rojo)}
+@keyframes aparece{from{transform:scale(.6);opacity:0}}
+.nota{font-size:13px;text-align:center;opacity:.6;margin-top:14px}
+footer{text-align:center;padding:30px 18px 50px;color:var(--vino);font-size:15px;position:relative;z-index:1}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="cor" viewBox="0 0 24 22"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2 4.5 5.6 4.1 8 3.8 9.6 5.2 12 7.6c2.4-2.4 4-3.8 6.4-3.5C22 4.5 23.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></symbol></svg>
+
+<div id="cielo"></div>
+
+<section id="portada">
+  <div>
+    <p class="para">Para ti, mi niña</p>
+    <button id="latido" aria-label="Abrir la sorpresa">
+      <svg viewBox="0 0 24 22"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a7e"/><stop offset="1" stop-color="#c0123f"/></linearGradient></defs><path fill="url(#g)" d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2 4.5 5.6 4.1 8 3.8 9.6 5.2 12 7.6c2.4-2.4 4-3.8 6.4-3.5C22 4.5 23.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/><ellipse cx="7" cy="8" rx="2.2" ry="1.3" fill="#fff" opacity=".45" transform="rotate(-30 7 8)"/></svg>
+    </button>
+    <p class="pista">Toca el corazón</p>
+  </div>
+</section>
+
+<main id="todo">
+  <section class="band hero">
+    <div>
+      <h1>Hola,</h1>
+      <div class="mote" id="mote"></div>
+      <p>He hecho esta página solo para ti. Ve bajando y tocando todo lo que encuentres.</p>
+      <a class="baja" href="#juntos">Empieza aquí<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+    </div>
+  </section>
+
+  <section class="band" id="juntos">
+    <div class="wrap">
+      <h2>Nuestro tiempo juntos</h2>
+      <p class="sub">Y cada segundo que pasa, se suma uno más.</p>
+      <div class="contador">
+        <div class="dias" id="dias">0</div>
+        <div class="dias-l">días a tu lado</div>
+        <div class="reloj">
+          <div><b id="meses">0</b><span>meses</span></div>
+          <div><b id="horas">0</b><span>horas</span></div>
+          <div><b id="mins">0</b><span>minutos</span></div>
+          <div><b id="segs">0</b><span>segundos</span></div>
+        </div>
+        <p class="desde">Desde el 27 de febrero de 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Nuestros momentos</h2>
+      <p class="sub">Desliza para ver más.</p>
+      <div class="carrusel" id="carrusel"></div>
+      <div class="flechas"><button id="ant" aria-label="Foto anterior">‹</button><button id="sig" aria-label="Foto siguiente">›</button></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Razones por las que te quiero</h2>
+      <p class="sub">Toca cada corazón para descubrirla.</p>
+      <div class="razones" id="razones"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Una carta para ti</h2>
+      <button class="sobre" id="sobre" aria-label="Abrir la carta">
+        <span class="cuerpo"></span><span class="tapa"></span>
+        <svg class="sello"><use href="#cor"/></svg>
+      </button>
+      <p class="toca" id="toca">Toca el sobre para abrirlo</p>
+      <div class="carta" id="carta">
+        <div class="script">Gordi,</div>
+        <p>Ya llevo un año a tu lado, cuando pensaba que no íbamos a durar ni una semana. En todo este tiempo me he dado cuenta de lo maravillosa que eres, del gran corazón que tienes y de la forma tan bonita que tienes de querer.</p>
+        <p>Te he hecho este regalo porque pensaba que te iba a hacer mucha ilusión, así que espero que te haya gustado.</p>
+        <p>También quiero decirte que no quiero que te vayas nunca de mi vida. Esas veces que parecía que se iba a acabar, ni te imaginas lo mal que lo he pasado, y no quiero que ese momento llegue nunca.</p>
+        <p>Este ha sido el primer año a tu lado, y espero que nos queden muchos más y cumplir contigo todo lo que nos hemos prometido.</p>
+        <p>Te amo.</p>
+        <div class="firma">Tu Pequeño Muxaxo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap pregunta">
+      <div id="preg">
+        <div class="script">¿Me quieres?</div>
+        <div class="opciones"><button class="boton" id="si">¡Sí!</button><button class="boton" id="no">No</button></div>
+      </div>
+      <div id="final">
+        <div class="script">¡Lo sabía!</div>
+        <p>Yo también te quiero, pequeña muxaxa. Hoy, mañana y siempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Hecho con amor, solo para ti</footer>
+</main>
+
+<script>
+{
+const motes=["Gordi","Mi amor","Mi niña","La pequeña muxaxa"];
+const fotos=[
+  {t:"Nuestro primer día",src:"fotos/primer-dia.jpg"},{t:"Esa tarde contigo",src:"fotos/esa-tarde.jpg"},
+  {t:"Mi foto favorita",src:"fotos/favorita.jpg"},{t:"Tú y yo",src:"fotos/tu-y-yo.jpg"},
+  {t:"Lo que nos queda",src:"fotos/lo-que-nos-queda.jpg"}
+];
+const razones=[
+  "Tu forma de amarme: nunca me había sentido tan querido por nadie",
+  "Tu sonrisa: verte feliz me alegra el día",
+  "Cómo me haces sentir: cuando estoy contigo se me olvida todo lo malo",
+  "Tu risa: ni te imaginas lo feliz que me hace reírnos juntos",
+  "Que no te rindes: por muchas malas rachas que pasemos, siempre me demuestras que quieres seguir luchando por nosotros",
+  "Cómo te brilla la mirada al verme: te juro que ese sentimiento no soy capaz de explicarlo"
+];
+const inicio=new Date(2026,1,27,0,0,0);
+const heart=(c="")=>`<svg class="${c}" viewBox="0 0 24 22"><use href="#cor"/></svg>`;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* corazones flotando */
+const cielo=document.getElementById("cielo");
+function flota(){
+  if(reduce||document.hidden)return;
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","0 0 24 22");s.classList.add("flota");
+  s.innerHTML='<use href="#cor"/>';
+  const t=14+Math.random()*24;
+  s.style.cssText=`left:${Math.random()*100}vw;width:${t}px;animation-duration:${8+Math.random()*7}s`;
+  cielo.appendChild(s);setTimeout(()=>s.remove(),16000);
+}
+setInterval(flota,700);
+
+/* explosión de corazones */
+function estalla(x,y,n=22){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    s.setAttribute("viewBox","0 0 24 22");s.classList.add("chispa");s.innerHTML='<use href="#cor"/>';
+    const a=Math.random()*Math.PI*2,d=80+Math.random()*160,t=12+Math.random()*20;
+    s.style.cssText=`left:${x-t/2}px;top:${y-t/2}px;width:${t}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*90-45}deg;fill:${Math.random()>.5?"#e0234e":"#ff8fab"}`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950);
+  }
+}
+function lluvia(){
+  if(reduce)return;
+  for(let i=0;i<40;i++)setTimeout(()=>estalla(Math.random()*innerWidth,Math.random()*innerHeight*.7,6),i*60);
+}
+
+/* portada */
+const portada=document.getElementById("portada"),todo=document.getElementById("todo");
+document.body.style.overflow="hidden";
+document.getElementById("latido").addEventListener("click",e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  estalla(r.left+r.width/2,r.top+r.height/2,40);
+  if(navigator.vibrate)try{navigator.vibrate([60,40,60])}catch(_){}
+  setTimeout(()=>{portada.classList.add("fuera");todo.classList.add("ver");document.body.style.overflow="";escribe()},500);
+});
+
+/* motes con efecto máquina de escribir */
+const moteEl=document.getElementById("mote");let mi=0;
+function escribe(){
+  const m=motes[mi%motes.length];let i=0;
+  const w=setInterval(()=>{moteEl.textContent=m.slice(0,++i);if(i>=m.length){clearInterval(w);setTimeout(borra,1800)}},90);
+}
+function borra(){
+  const w=setInterval(()=>{moteEl.textContent=moteEl.textContent.slice(0,-1);if(!moteEl.textContent){clearInterval(w);mi++;setTimeout(escribe,300)}},45);
+}
+
+/* contador */
+const $=id=>document.getElementById(id);
+function cuenta(){
+  const ahora=new Date(),ms=ahora-inicio;
+  $("dias").textContent=Math.floor(ms/864e5).toLocaleString("es-ES");
+  let m=(ahora.getFullYear()-inicio.getFullYear())*12+ahora.getMonth()-inicio.getMonth();
+  if(ahora.getDate()<inicio.getDate())m--;
+  $("meses").textContent=Math.max(0,m);
+  $("horas").textContent=Math.floor(ms/36e5).toLocaleString("es-ES");
+  $("mins").textContent=Math.floor(ms/6e4).toLocaleString("es-ES");
+  $("segs").textContent=Math.floor(ms/1e3).toLocaleString("es-ES");
+}
+cuenta();setInterval(cuenta,1000);
+
+/* galería */
+const car=$("carrusel");
+car.innerHTML=fotos.map(f=>`<figure class="pola" style="margin:0"><div class="foto">${f.src?`<img src="${f.src}" alt="${f.t}" loading="lazy">`:heart()}</div><p>${f.t}</p></figure>`).join("");
+const paso=d=>{const c=car.querySelector(".pola");car.scrollBy({left:d*(c.offsetWidth+18),behavior:"smooth"})};
+$("ant").addEventListener("click",()=>paso(-1));$("sig").addEventListener("click",()=>paso(1));
+
+/* razones */
+const rz=$("razones");
+rz.innerHTML=razones.map((r,i)=>`<button class="razon" aria-label="Razón ${i+1}"><div class="in"><div class="cara delante"><div>${heart()}<small>Razón ${i+1}</small></div></div><div class="cara detras">${r}</div></div></button>`).join("");
+rz.addEventListener("click",e=>{const b=e.target.closest(".razon");if(!b)return;b.classList.toggle("abierta");
+  if(b.classList.contains("abierta")){const r=b.getBoundingClientRect();estalla(r.left+r.width/2,r.top+r.height/2,10)}});
+
+/* carta */
+$("sobre").addEventListener("click",e=>{
+  e.currentTarget.classList.add("abierto");$("toca").style.visibility="hidden";
+  setTimeout(()=>{$("carta").classList.add("ver");$("carta").scrollIntoView({behavior:"smooth",block:"center"})},500);
+});
+
+/* pregunta final: el "No" se escapa */
+const no=$("no");
+const huye=()=>{no.style.transform=`translate(${(Math.random()-.5)*220}px,${(Math.random()-.5)*120}px)`};
+no.addEventListener("pointerenter",huye);no.addEventListener("click",e=>{e.preventDefault();huye()});
+$("si").addEventListener("click",()=>{$("preg").style.display="none";$("final").classList.add("ver");lluvia()});
+}
+</script>
+</body>
+</html>
